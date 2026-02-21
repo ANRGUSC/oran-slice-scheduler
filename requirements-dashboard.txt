@@ -1,0 +1,4 @@
+# Dashboard dependencies for SliceScheduler
+flask>=2.0.0
+flask-socketio>=5.0.0
+python-socketio>=5.0.0

@@ -1,0 +1,174 @@
+{
+  "metadata": {
+    "timestamp": "2026-02-21T15:22:07.797023",
+    "dagprofiler_version": "0.1.0",
+    "seed": 42,
+    "hostname": "Yoonjaeui-MacBookAir.local"
+  },
+  "configuration": {
+    "N_UE": 1000,
+    "N_CELL": 3,
+    "N_SLICE": 3,
+    "N_PRB": 50,
+    "TIME_HORIZON": 10,
+    "K": 12
+  },
+  "dag_structure": {
+    "nodes": [
+      "T0",
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7"
+    ],
+    "edges": [
+      {
+        "source": "T0",
+        "target": "T1"
+      },
+      {
+        "source": "T0",
+        "target": "T2"
+      },
+      {
+        "source": "T0",
+        "target": "T4"
+      },
+      {
+        "source": "T0",
+        "target": "T5"
+      },
+      {
+        "source": "T1",
+        "target": "T3"
+      },
+      {
+        "source": "T2",
+        "target": "T4"
+      },
+      {
+        "source": "T2",
+        "target": "T5"
+      },
+      {
+        "source": "T3",
+        "target": "T5"
+      },
+      {
+        "source": "T4",
+        "target": "T5"
+      },
+      {
+        "source": "T5",
+        "target": "T6"
+      },
+      {
+        "source": "T6",
+        "target": "T7"
+      }
+    ],
+    "execution_order": [
+      "T0",
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7"
+    ]
+  },
+  "node_weights": {
+    "T0": 372000,
+    "T1": 9210,
+    "T2": 772000,
+    "T3": 14285,
+    "T4": 48000,
+    "T5": 6250,
+    "T6": 41000,
+    "T7": 12063
+  },
+  "edge_weights": {
+    "T0->T1": 440000,
+    "T0->T2": 56000,
+    "T1->T3": 2880,
+    "T0->T4": 424000,
+    "T2->T4": 32000,
+    "T0->T5": 56000,
+    "T2->T5": 32000,
+    "T3->T5": 288,
+    "T4->T5": 32000,
+    "T5->T6": 72288,
+    "T6->T7": 104288
+  },
+  "execution_metrics": [
+    {
+      "task": "T0CollectState",
+      "compute_time_ms": 1.8935829866677523,
+      "serialize_time_ms": 0.07524999091401696,
+      "deserialize_time_ms": 0.00104197533801198,
+      "bytes_in": 0,
+      "bytes_out": 60770
+    },
+    {
+      "task": "T1TrafficPredict",
+      "compute_time_ms": 7.0223340298980474,
+      "serialize_time_ms": 0.014582998119294643,
+      "deserialize_time_ms": 0.03474997356534004,
+      "bytes_in": 55514,
+      "bytes_out": 656
+    },
+    {
+      "task": "T2LinkQualityMap",
+      "compute_time_ms": 28.20112503832206,
+      "serialize_time_ms": 0.032999960239976645,
+      "deserialize_time_ms": 0.010791991371661425,
+      "bytes_in": 7384,
+      "bytes_out": 8256
+    },
+    {
+      "task": "T3InterSliceBudget",
+      "compute_time_ms": 4.21112502226606,
+      "serialize_time_ms": 0.028125010430812836,
+      "deserialize_time_ms": 0.012500036973506212,
+      "bytes_in": 491,
+      "bytes_out": 330
+    },
+    {
+      "task": "T4BuildUEWeights",
+      "compute_time_ms": 6.697000004351139,
+      "serialize_time_ms": 0.016249949112534523,
+      "deserialize_time_ms": 0.018250022549182177,
+      "bytes_in": 57514,
+      "bytes_out": 4267
+    },
+    {
+      "task": "T5IntraSliceScheduling",
+      "compute_time_ms": 13.078208023216575,
+      "serialize_time_ms": 0.03570795524865389,
+      "deserialize_time_ms": 0.01837499439716339,
+      "bytes_in": 15805,
+      "bytes_out": 10278
+    },
+    {
+      "task": "T6ApplyService",
+      "compute_time_ms": 8.021083020139486,
+      "serialize_time_ms": 0.051833048928529024,
+      "deserialize_time_ms": 0.016790989320725203,
+      "bytes_in": 9549,
+      "bytes_out": 13677
+    },
+    {
+      "task": "T7MetricsFeedback",
+      "compute_time_ms": 6.068999995477498,
+      "serialize_time_ms": 0.02174999099224806,
+      "deserialize_time_ms": 0.0356250093318522,
+      "bytes_in": 13677,
+      "bytes_out": 417
+    }
+  ],
+  "total_time_ms": 75.87629201589152
+}

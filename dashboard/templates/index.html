@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SliceScheduler Dashboard</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>SliceScheduler Dashboard</h1>
+        <div class="connection-status">
+            <span id="connection-indicator" class="indicator disconnected"></span>
+            <span id="connection-text">Disconnected</span>
+        </div>
+    </header>
+
+    <main>
+        <!-- Loop Progress Section -->
+        <section class="panel progress-panel">
+            <h2>Pipeline Progress</h2>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="loop-current">0</span> / <span id="loop-total">0</span> loops
+                </div>
+            </div>
+            <div class="stats-row">
+                <div class="stat-card">
+                    <span class="stat-label">Last Loop Time</span>
+                    <span id="last-loop-time" class="stat-value">--</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Total Compute Time</span>
+                    <span id="total-compute-time" class="stat-value">--</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Data Transferred</span>
+                    <span id="total-bytes" class="stat-value">--</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Task Executions</span>
+                    <span id="task-executions" class="stat-value">--</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- DAG Visualization Section -->
+        <section class="panel dag-panel">
+            <h2>Task DAG</h2>
+            <div id="dag-container" class="chart-container"></div>
+        </section>
+
+        <!-- Task Metrics Section -->
+        <section class="panel metrics-panel">
+            <h2>Task Metrics</h2>
+            <div class="charts-grid">
+                <div class="chart-wrapper">
+                    <h3>Compute Time (ms)</h3>
+                    <div id="compute-time-chart" class="chart-container"></div>
+                </div>
+                <div class="chart-wrapper">
+                    <h3>Data I/O (bytes)</h3>
+                    <div id="data-io-chart" class="chart-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Edge Data Section -->
+        <section class="panel edge-panel">
+            <h2>Edge Data Flow</h2>
+            <div id="edge-chart" class="chart-container"></div>
+        </section>
+
+        <!-- KPI Section -->
+        <section class="panel kpi-panel">
+            <h2>KPI Metrics (per Slice)</h2>
+            <div class="charts-grid kpi-grid">
+                <div class="chart-wrapper">
+                    <h3>Throughput</h3>
+                    <div id="throughput-chart" class="chart-container"></div>
+                </div>
+                <div class="chart-wrapper">
+                    <h3>Mean Queue Length</h3>
+                    <div id="queue-chart" class="chart-container"></div>
+                </div>
+                <div class="chart-wrapper">
+                    <h3>SLA Violations</h3>
+                    <div id="violations-chart" class="chart-container"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>SliceScheduler - RAN Scheduling Pipeline Simulator</p>
+    </footer>
+
+    <script src="/static/js/socket_handler.js"></script>
+    <script src="/static/js/dag_viz.js"></script>
+    <script src="/static/js/charts.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
